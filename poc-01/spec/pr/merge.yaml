@@ -1,0 +1,43 @@
+name: merge
+description: Merge a pull request
+
+consumes: PullRequestSummary
+pass: number
+
+input:
+  - name: number
+    type: integer
+    required: true
+    description: Pull request number to merge
+
+  - name: merge_method
+    type: enum
+    values: [merge, squash, rebase]
+    default: merge
+    required: false
+    description: Merge strategy to use
+
+output:
+  type: action
+  produces: null
+
+destructive: true
+review_required: true
+audit_trail: true
+
+errors:
+  - code: AUTH_EXPIRED
+    recoverable: true
+    recovery: gh auth login
+
+  - code: NOT_FOUND
+    recoverable: false
+    description: Pull request not found
+
+  - code: PERMISSION_DENIED
+    recoverable: false
+    required_scope: repo.write
+
+  - code: CONFLICT
+    recoverable: false
+    description: Pull request has merge conflicts

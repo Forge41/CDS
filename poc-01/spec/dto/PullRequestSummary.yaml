@@ -1,0 +1,48 @@
+name: PullRequestSummary
+description: Summary representation of a pull request for list and row-action contexts
+
+fields:
+  - name: number
+    type: integer
+    role: identifier
+    description: Pull request number
+
+  - name: title
+    type: string
+    role: primary
+    description: Pull request title
+
+  - name: state
+    type: enum
+    values: [open, closed, merged]
+    role: status
+    description: Current state of the pull request
+
+  - name: author
+    type: object
+    role: actor
+    description: User who opened the pull request
+    fields:
+      - name: login
+        type: string
+        role: display_name
+
+  - name: created_at
+    type: timestamp
+    role: timestamp
+    description: When the pull request was created
+
+  - name: updated_at
+    type: timestamp
+    role: timestamp
+    description: When the pull request was last updated
+
+  - name: is_draft
+    type: boolean
+    role: flag
+    description: Whether the pull request is a draft
+
+  - name: url
+    type: string
+    role: url
+    description: Web URL for the pull request on GitHub

@@ -1,0 +1,146 @@
+name: github-cli
+type: cli
+binary: gh
+
+auth:
+  check: gh auth status
+  recover: gh auth login
+
+capabilities:
+  pr.list:
+    args: [pr, list]
+    flags:
+      input.limit: --limit
+      input.state: --state
+    output_flag: --json
+    output_fields:
+      - number
+      - title
+      - state
+      - author
+      - createdAt
+      - updatedAt
+      - isDraft
+      - url
+    field_map:
+      createdAt: created_at
+      updatedAt: updated_at
+      isDraft: is_draft
+      author.login: author.login
+    exit_codes:
+      4: AUTH_EXPIRED
+      429: RATE_LIMITED
+      403: PERMISSION_DENIED
+      404: NOT_FOUND
+
+  pr.view:
+    args: [pr, view]
+    positional: [input.number]
+    flags: {}
+    output_flag: --json
+    output_fields:
+      - number
+      - title
+      - state
+      - body
+      - author
+      - createdAt
+      - updatedAt
+      - mergedAt
+      - isDraft
+      - additions
+      - deletions
+      - changedFiles
+      - headRefName
+      - baseRefName
+      - url
+      - labels
+    field_map:
+      createdAt: created_at
+      updatedAt: updated_at
+      mergedAt: merged_at
+      isDraft: is_draft
+      changedFiles: changed_files
+      headRefName: head_ref
+      baseRefName: base_ref
+      author.login: author.login
+    exit_codes:
+      4: AUTH_EXPIRED
+      403: PERMISSION_DENIED
+      404: NOT_FOUND
+
+  pr.merge:
+    args: [pr, merge]
+    positional: [input.number]
+    method_flags:
+      merge: [--merge]
+      squash: [--squash]
+      rebase: [--rebase]
+    method_input: input.merge_method
+    exit_codes:
+      4: AUTH_EXPIRED
+      403: PERMISSION_DENIED
+      404: NOT_FOUND
+      1: CONFLICT
+
+  pr.close:
+    args: [pr, close]
+    positional: [input.number]
+    flags:
+      input.comment: --comment
+    exit_codes:
+      4: AUTH_EXPIRED
+      403: PERMISSION_DENIED
+      404: NOT_FOUND
+
+  issue.list:
+    args: [issue, list]
+    flags:
+      input.limit: --limit
+      input.state: --state
+    output_flag: --json
+    output_fields:
+      - number
+      - title
+      - state
+      - author
+      - createdAt
+      - updatedAt
+      - labels
+      - url
+    field_map:
+      createdAt: created_at
+      updatedAt: updated_at
+      author.login: author.login
+    exit_codes:
+      4: AUTH_EXPIRED
+      429: RATE_LIMITED
+      403: PERMISSION_DENIED
+      404: NOT_FOUND
+
+  issue.view:
+    args: [issue, view]
+    positional: [input.number]
+    flags: {}
+    output_flag: --json
+    output_fields:
+      - number
+      - title
+      - state
+      - body
+      - author
+      - assignees
+      - createdAt
+      - updatedAt
+      - closedAt
+      - labels
+      - url
+    field_map:
+      createdAt: created_at
+      updatedAt: updated_at
+      closedAt: closed_at
+      author.login: author.login
+    exit_codes:
+      4: AUTH_EXPIRED
+      403: PERMISSION_DENIED
+      404: NOT_FOUND

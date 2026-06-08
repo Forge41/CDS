@@ -1,0 +1,37 @@
+name: close
+description: Close a pull request without merging
+
+consumes: PullRequestSummary
+pass: number
+
+input:
+  - name: number
+    type: integer
+    required: true
+    description: Pull request number to close
+
+  - name: comment
+    type: string
+    required: false
+    description: Optional comment explaining why the PR is being closed
+
+output:
+  type: action
+  produces: null
+
+destructive: true
+review_required: true
+audit_trail: true
+
+errors:
+  - code: AUTH_EXPIRED
+    recoverable: true
+    recovery: gh auth login
+
+  - code: NOT_FOUND
+    recoverable: false
+    description: Pull request not found
+
+  - code: PERMISSION_DENIED
+    recoverable: false
+    required_scope: repo.write

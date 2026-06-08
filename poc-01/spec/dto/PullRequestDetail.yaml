@@ -1,0 +1,94 @@
+name: PullRequestDetail
+description: Full detail view of a single pull request
+
+fields:
+  - name: number
+    type: integer
+    role: identifier
+    description: Pull request number
+
+  - name: title
+    type: string
+    role: primary
+    description: Pull request title
+
+  - name: state
+    type: enum
+    values: [open, closed, merged]
+    role: status
+    description: Current state of the pull request
+
+  - name: body
+    type: string
+    role: primary
+    description: Pull request description body
+
+  - name: author
+    type: object
+    role: actor
+    description: User who opened the pull request
+    fields:
+      - name: login
+        type: string
+        role: display_name
+
+  - name: created_at
+    type: timestamp
+    role: timestamp
+    description: When the pull request was created
+
+  - name: updated_at
+    type: timestamp
+    role: timestamp
+    description: When the pull request was last updated
+
+  - name: merged_at
+    type: timestamp
+    role: timestamp
+    description: When the pull request was merged, if applicable
+
+  - name: is_draft
+    type: boolean
+    role: flag
+    description: Whether the pull request is a draft
+
+  - name: additions
+    type: integer
+    role: count
+    description: Lines added
+
+  - name: deletions
+    type: integer
+    role: count
+    description: Lines deleted
+
+  - name: changed_files
+    type: integer
+    role: count
+    description: Number of files changed
+
+  - name: head_ref
+    type: string
+    role: primary
+    description: Source branch name
+
+  - name: base_ref
+    type: string
+    role: primary
+    description: Target branch name
+
+  - name: url
+    type: string
+    role: url
+    description: Web URL for the pull request on GitHub
+
+  - name: labels
+    type: array
+    role: status
+    description: Labels applied to the pull request
+    items:
+      type: object
+      fields:
+        - name: name
+          type: string
+          role: primary

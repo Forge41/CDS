@@ -1,0 +1,28 @@
+name: view
+description: View a pull request in detail
+
+consumes: PullRequestSummary
+pass: number
+
+input:
+  - name: number
+    type: integer
+    required: true
+    description: Pull request number
+
+output:
+  type: detail
+  produces: PullRequestDetail
+
+errors:
+  - code: AUTH_EXPIRED
+    recoverable: true
+    recovery: gh auth login
+
+  - code: NOT_FOUND
+    recoverable: false
+    description: Pull request not found
+
+  - code: PERMISSION_DENIED
+    recoverable: false
+    required_scope: repo.read

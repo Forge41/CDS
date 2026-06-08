@@ -1,0 +1,12 @@
+name: pr
+description: Manage pull requests
+
+capabilities:
+  - name: list
+    spec: ./list.yaml
+  - name: view
+    spec: ./view.yaml
+  - name: merge
+    spec: ./merge.yaml
+  - name: close
+    spec: ./close.yaml

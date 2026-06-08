@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# CDS runtime artifacts (local link + rendered output)
+.cds/output/
+.cds/link.yaml
+
+# Build output
+dist/
+build/
+
+# Generated render files
+table/output.html
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Vite
+.vite/
+
+# Test / temp
+tmp/
+temp/
+*.tmp

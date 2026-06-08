@@ -1,0 +1,28 @@
+name: view
+description: View an issue in detail
+
+consumes: IssueSummary
+pass: number
+
+input:
+  - name: number
+    type: integer
+    required: true
+    description: Issue number
+
+output:
+  type: detail
+  produces: IssueDetail
+
+errors:
+  - code: AUTH_EXPIRED
+    recoverable: true
+    recovery: gh auth login
+
+  - code: NOT_FOUND
+    recoverable: false
+    description: Issue not found
+
+  - code: PERMISSION_DENIED
+    recoverable: false
+    required_scope: repo.read

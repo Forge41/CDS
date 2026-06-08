@@ -1,0 +1,36 @@
+name: table
+description: Generic tabular rendering contract for CDS table output types
+
+layout: table
+
+roles:
+  identifier:
+    display: compact
+    clickable: true
+    sortable: true
+  primary:
+    display: prominent
+    sortable: true
+  status:
+    display: badge
+    filterable: true
+  actor:
+    display: chip
+    sortable: true
+  timestamp:
+    display: relative
+    sortable: true
+  url:
+    display: link
+    external: true
+  count:
+    display: number
+    sortable: true
+  flag:
+    display: icon
+    filterable: true
+
+defaults:
+  empty_value: "—"
+  date_format: relative
+  row_clickable: true

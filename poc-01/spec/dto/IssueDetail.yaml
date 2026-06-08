@@ -1,0 +1,75 @@
+name: IssueDetail
+description: Full detail view of a single GitHub issue
+
+fields:
+  - name: number
+    type: integer
+    role: identifier
+    description: Issue number
+
+  - name: title
+    type: string
+    role: primary
+    description: Issue title
+
+  - name: state
+    type: enum
+    values: [open, closed]
+    role: status
+    description: Current state of the issue
+
+  - name: body
+    type: string
+    role: primary
+    description: Issue description body
+
+  - name: author
+    type: object
+    role: actor
+    description: User who opened the issue
+    fields:
+      - name: login
+        type: string
+        role: display_name
+
+  - name: assignees
+    type: array
+    role: actor
+    description: Users assigned to the issue
+    items:
+      type: object
+      fields:
+        - name: login
+          type: string
+          role: display_name
+
+  - name: created_at
+    type: timestamp
+    role: timestamp
+    description: When the issue was created
+
+  - name: updated_at
+    type: timestamp
+    role: timestamp
+    description: When the issue was last updated
+
+  - name: closed_at
+    type: timestamp
+    role: timestamp
+    description: When the issue was closed, if applicable
+
+  - name: labels
+    type: array
+    role: status
+    description: Labels applied to the issue
+    items:
+      type: object
+      fields:
+        - name: name
+          type: string
+          role: primary
+
+  - name: url
+    type: string
+    role: url
+    description: Web URL for the issue on GitHub

@@ -1,0 +1,8 @@
+name: issue
+description: Manage GitHub issues
+
+capabilities:
+  - name: list
+    spec: ./list.yaml
+  - name: view
+    spec: ./view.yaml

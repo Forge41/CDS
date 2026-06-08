@@ -1,0 +1,45 @@
+name: list
+description: List issues in the current repository
+
+input:
+  - name: limit
+    type: integer
+    default: 10
+    min: 1
+    max: 100
+    required: false
+    description: Maximum number of issues to return
+
+  - name: state
+    type: enum
+    values: [open, closed, all]
+    default: open
+    required: false
+    description: Filter issues by state
+
+output:
+  type: table
+  produces: IssueSummary
+  render:
+    layout: table
+    contract: ../render/table.yaml
+    sort_default: created_at
+    sort_direction: desc
+    row_clickable: true
+
+errors:
+  - code: AUTH_EXPIRED
+    recoverable: true
+    recovery: gh auth login
+
+  - code: RATE_LIMITED
+    recoverable: true
+    retry_after: header.x-ratelimit-reset
+
+  - code: NOT_FOUND
+    recoverable: false
+    description: Repository not found or not accessible
+
+  - code: PERMISSION_DENIED
+    recoverable: false
+    required_scope: repo.read

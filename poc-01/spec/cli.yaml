@@ -1,0 +1,9 @@
+name: gh
+version: "2.x"
+description: GitHub CLI — pull requests and issues
+
+domains:
+  - name: pr
+    spec: ./pr/index.yaml
+  - name: issue
+    spec: ./issue/index.yaml
